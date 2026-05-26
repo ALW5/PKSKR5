@@ -1,0 +1,77 @@
+# ============================
+# .NET / Build
+# ============================
+bin/
+obj/
+out/
+publish/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+ 
+# ============================
+# Entity Framework Core
+# ============================
+*.db
+*.db-shm
+*.db-wal
+Migrations/
+ 
+# ============================
+# Visual Studio / Rider
+# ============================
+.vs/
+.idea/
+*.rsuser
+*.vspx
+*.sap
+ 
+# ============================
+# VS Code
+# ============================
+.vscode/
+!.vscode/extensions.json
+ 
+# ============================
+# NuGet
+# ============================
+*.nupkg
+*.snupkg
+.nuget/
+packages/
+project.lock.json
+project.fragment.lock.json
+artifacts/
+ 
+# ============================
+# Blazor WebAssembly
+# ============================
+wwwroot/_framework/
+ 
+# ============================
+# Logs & temp
+# ============================
+*.log
+logs/
+*.tmp
+*.temp
+*.bak
+*.swp
+*~
+ 
+# ============================
+# OS
+# ============================
+.DS_Store
+Thumbs.db
+desktop.ini
+ 
+# ============================
+# Secrets / Config
+# ============================
+appsettings.Production.json
+appsettings.Local.json
+**/secrets.json
+*.pfx
+*.p12

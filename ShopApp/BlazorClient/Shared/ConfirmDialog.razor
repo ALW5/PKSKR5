@@ -1,0 +1,17 @@
+<div class="confirm-overlay">
+    <div class="confirm-modal">
+        <div class="confirm-icon">⚠️</div>
+        <h3 class="confirm-title">Подтверждение удаления</h3>
+        <p class="confirm-message">@Message</p>
+        <div class="confirm-actions">
+            <button class="btn btn-secondary" @onclick="OnCancel">Отмена</button>
+            <button class="btn btn-danger" @onclick="OnConfirm">Удалить</button>
+        </div>
+    </div>
+</div>
+
+@code {
+    [Parameter] public string Message { get; set; } = "Вы уверены?";
+    [Parameter] public EventCallback OnConfirm { get; set; }
+    [Parameter] public EventCallback OnCancel { get; set; }
+}

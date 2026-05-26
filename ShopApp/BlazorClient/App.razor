@@ -1,0 +1,16 @@
+<Router AppAssembly="@typeof(App).Assembly">
+    <Found Context="routeData">
+        <RouteView RouteData="@routeData" DefaultLayout="@typeof(Layout.MainLayout)" />
+        <FocusOnNavigate RouteData="@routeData" Selector="h1" />
+    </Found>
+    <NotFound>
+        <PageTitle>Страница не найдена</PageTitle>
+        <LayoutView Layout="@typeof(Layout.MainLayout)">
+            <div style="text-align:center;padding:60px 20px">
+                <div style="font-size:64px">🔍</div>
+                <h2>404 — Страница не найдена</h2>
+                <p><a href="/">Вернуться на главную</a></p>
+            </div>
+        </LayoutView>
+    </NotFound>
+</Router>

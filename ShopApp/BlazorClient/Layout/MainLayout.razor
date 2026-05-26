@@ -1,0 +1,40 @@
+@inherits LayoutComponentBase
+@inject BlazorClient.Services.ThemeService ThemeService
+@implements IDisposable
+
+<div class="app-wrapper @ThemeService.ThemeClass">
+    <header class="app-header">
+        <div class="header-brand">
+            <span class="brand-icon">🛒</span>
+            <span class="brand-name">ShopManager</span>
+        </div>
+        <nav class="header-nav">
+            <NavLink href="" Match="NavLinkMatch.All" class="nav-link">Товары</NavLink>
+        </nav>
+        <div class="header-actions">
+            <button class="theme-toggle" @onclick="ThemeService.Toggle" title="@ThemeService.ToggleLabel">
+                @ThemeService.ToggleIcon
+            </button>
+        </div>
+    </header>
+
+    <main class="app-main">
+        @Body
+    </main>
+
+    <footer class="app-footer">
+        <span>© 2025 ShopManager · .NET 8 + Blazor WebAssembly + Entity Framework Core</span>
+    </footer>
+</div>
+
+@code {
+    protected override void OnInitialized()
+    {
+        ThemeService.OnThemeChanged += StateHasChanged;
+    }
+
+    public void Dispose()
+    {
+        ThemeService.OnThemeChanged -= StateHasChanged;
+    }
+}
